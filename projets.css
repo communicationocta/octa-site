@@ -1,0 +1,56 @@
+
+@font-face {
+  font-family: "OCTA Secondaire";
+  src: url("assets/typo-secondaire.otf") format("opentype");
+  font-display: swap;
+}
+.design-intro { max-width: 1000px; margin: 0 0 clamp(28px, 5vw, 65px); }
+.design-intro h1 { margin: 0; font-size: clamp(2.6rem, 7.4vw, 7rem); line-height: .96; letter-spacing: -.05em; }
+.design-intro p, .design-heading p { max-width: 55ch; color: var(--muted); line-height: 1.65; }
+.design-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2.4vw, 32px); }
+.design-project { display: block; min-width: 0; text-decoration: none; }
+.design-project img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #161616; }
+.design-project div { padding: 14px 0 18px; border-bottom: 1px solid var(--line); }
+.design-project p { margin: 0 0 4px; color: var(--muted); }
+.design-project h2, .design-heading h2 { margin: 0; font-size: clamp(1.7rem, 3.5vw, 3.8rem); line-height: 1.04; letter-spacing: -.03em; }
+.design-project:hover h2 { color: var(--accent); }
+.design-section { margin-top: clamp(36px, 6vw, 80px); border-top: 1px solid var(--line); padding-top: clamp(20px, 3vw, 36px); }
+.design-heading { margin-bottom: 20px; }
+.design-figure { margin: 0; min-width: 0; }
+.design-figure img { width: 100%; height: auto; display: block; }
+.design-figure a { display: block; }
+.design-figure figcaption { margin-top: 7px; color: var(--muted); }
+.design-three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.design-logo a { display: grid; place-items: center; aspect-ratio: 4 / 3; background: #151515; padding: 18%; }
+.design-logo img { max-height: 120px; object-fit: contain; }
+.design-light a, .design-plan a { background: #f4f4f4; }
+.design-plan a { padding: 10px; }
+.design-plans figure:last-child { grid-column: 1 / -1; }
+.design-bus-cover { display: block; width: 100%; aspect-ratio: 2.15; object-fit: cover; }
+.design-colors { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; list-style: none; padding: 0; }
+.design-colors span { display: block; aspect-ratio: 2; border: 1px solid var(--line); margin-bottom: 7px; }
+.design-type article { border-top: 1px solid var(--accent); padding-top: 12px; }
+.design-type h3 { margin: 0; font-size: 1.75rem; }
+.design-type p { font: 1.6rem "OCTA Principale", sans-serif; }
+.design-type article:last-child p { font-family: "OCTA Secondaire", sans-serif; }
+.design-next { margin: 45px 0 0; }
+@media (max-width: 650px) {
+  .design-grid { grid-template-columns: 1fr; }
+  .design-colors { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+#portfolio.design-intro { margin-inline: auto; text-align: center; }
+#portfolio.design-intro p { margin-inline: auto; }
+.design-index { grid-auto-rows: 1fr; }
+.design-project { display: grid; grid-template-rows: auto 1fr; }
+
+.design-bus-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 16px);
+}
+@media (max-width: 760px) {
+  .design-bus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+#mockups .design-figure a { aspect-ratio: 1; }
+#mockups .design-figure img { width: 100%; height: 100%; object-fit: cover; }

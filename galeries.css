@@ -1,0 +1,99 @@
+.photo-feature { display: grid; gap: clamp(18px, 3vw, 40px); margin-bottom: clamp(30px, 6vw, 84px); }
+.photo-feature-copy h1 { margin: 0; font-size: clamp(2.9rem, 8vw, 7.7rem); line-height: .96; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.photo-feature-copy p { margin: 17px 0 0; max-width: 53ch; color: var(--muted); line-height: 1.65; }
+.photo-feature-media { min-width: 0; }
+.photo-feature-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo-feature-media { aspect-ratio: 2.8; }
+.photo-page-sport .photo-feature-media img { object-position: center 38%; }
+.photo-page-wedding .photo-feature-copy { text-align: center; }
+.photo-page-wedding .photo-feature-copy p { margin-inline: auto; }
+.photo-page-wedding .photo-feature-media img { object-position: center 27%; }
+.photo-page-commercial h1 { font-size: clamp(2.7rem, 5.1vw, 5.9rem); }
+.photo-series { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.photo-series a { border: 1px solid var(--line); padding: 8px 12px; text-decoration: none; }
+.photo-series a:hover { border-color: var(--accent); }
+.photo-gallery-set { padding: clamp(24px, 4vw, 52px) 0; border-top: 1px solid var(--line); }
+.photo-gallery-set h2, .photo-inquiry h2 { margin: 0 0 16px; font-size: clamp(1.75rem, 3.7vw, 3.8rem); line-height: 1.1; }
+.photo-gallery-grid { --gallery-gap: 8px; column-count: 4; column-gap: var(--gallery-gap); }
+.gallery-image { display: inline-block; vertical-align: top; width: 100%; margin-bottom: var(--gallery-gap); break-inside: avoid; overflow: hidden; }
+.gallery-image img { display: block; width: 100%; height: auto; aspect-ratio: auto 4 / 5; transition: transform .25s ease; }
+.gallery-image:hover img { transform: scale(1.04); }
+.photo-page-wedding .photo-gallery-grid { column-count: 3; }
+.photo-page-commercial .photo-gallery-grid { --gallery-gap: 12px; column-count: 3; }
+.photo-inquiry { padding-top: 30px; border-top: 1px solid var(--line); }
+body:has(.gallery-viewer[open]) { overflow: hidden; }
+.gallery-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: clamp(14px, 2.4vw, 34px) clamp(14px, 4vw, 72px);
+  color: var(--bone);
+  background: #111;
+  overflow: hidden;
+}
+.gallery-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: clamp(12px, 2.3vh, 30px); }
+.gallery-viewer::backdrop { background: #111; }
+.gallery-viewer-top, .gallery-viewer-bottom, .gallery-controls { display: flex; align-items: center; gap: 10px; }
+.gallery-viewer-top, .gallery-viewer-bottom { justify-content: space-between; min-width: 0; }
+.gallery-brand, .gallery-count { font-size: .82rem; letter-spacing: .09em; text-transform: uppercase; }
+.gallery-brand { color: #b6b3ab; }
+.gallery-brand strong { color: var(--bone); }
+.gallery-stage { min-width: 0; min-height: 0; }
+.gallery-stage img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.gallery-viewer button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: inherit;
+  font: 1.65rem/1 system-ui, sans-serif;
+  background: #242424;
+  border: 1px solid #575757;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.gallery-viewer button:hover { background: #353535; }
+.gallery-viewer button:focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
+@media (max-width: 680px) {
+  .photo-feature-media { aspect-ratio: 1.65; }
+  .photo-page .photo-gallery-grid { --gallery-gap: 6px; column-count: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .gallery-image img { transition: none; } }
+
+.gallery-close { position: relative; }
+.gallery-close::before, .gallery-close::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.gallery-close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+
+/* Les petites series occupent une rangee avant de passer a la ligne. */
+.photo-gallery-grid:not(:has(> .gallery-image:nth-child(4))) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: start;
+  gap: var(--gallery-gap);
+}
+.photo-gallery-grid:not(:has(> .gallery-image:nth-child(4))) > .gallery-image {
+  margin-bottom: 0;
+}
+@media (max-width: 680px) {
+  .photo-gallery-grid:not(:has(> .gallery-image:nth-child(4))) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+  }
+}
